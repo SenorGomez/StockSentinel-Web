@@ -1,6 +1,6 @@
 # Contributing
 
-Start with the [README](README.md#local-development) for .NET 10 setup and local
+Start with the [README](README.md#local-development) for .NET 11 setup and local
 configuration. Never commit local settings, API keys, credentials or runtime data.
 
 Create a focused branch and open pull requests against **develop**. Describe the

@@ -1,22 +1,21 @@
 <Project Sdk="Microsoft.NET.Sdk.Web">
-  <PropertyGroup><TargetFramework>net10.0</TargetFramework><Nullable>enable</Nullable><ImplicitUsings>enable</ImplicitUsings><PublishAot>false</PublishAot></PropertyGroup>
+  <PropertyGroup><TargetFramework>net11.0</TargetFramework><Nullable>enable</Nullable><ImplicitUsings>enable</ImplicitUsings><PublishAot>false</PublishAot></PropertyGroup>
   <PropertyGroup>
     <!-- Tests reference this web project: never feed their copied content back into it.
          Exclude old publish trees even when the next publish uses another destination. -->
     <DefaultItemExcludes>$(DefaultItemExcludes);data/**;tests/**;publish/**;**/bin/**;**/obj/**</DefaultItemExcludes>
   </PropertyGroup>
   <ItemGroup>
-    <PackageReference Include="WebPush" Version="1.0.13" />
-    <PackageReference Include="Newtonsoft.Json" Version="13.0.4" />
-    <PackageReference Include="Microsoft.Data.Sqlite" Version="10.0.14" />
-    <PackageReference Include="MailKit" Version="4.18.2" />
-    <PackageReference Include="AngleSharp" Version="1.9.1" />  
-    <PackageReference Include="SQLitePCLRaw.bundle_e_sqlite3" Version="3.0.5" />
-    <PackageReference Include="System.Security.Cryptography.Pkcs" Version="10.0.14" />
+    <PackageReference Include="WebPush" />
+    <PackageReference Include="Newtonsoft.Json" />
+    <PackageReference Include="Microsoft.Data.Sqlite" />
+    <PackageReference Include="MailKit" />
+    <PackageReference Include="AngleSharp" />
+    <PackageReference Include="SQLitePCLRaw.bundle_e_sqlite3" />
   </ItemGroup>
   <ItemGroup>
     <!-- Runtime databases, push subscriptions and VAPID private keys are never artifacts. -->
-    <Content Remove="data/**" />
+    <Content Remove="data/**;global.json" />
     <None Remove="data/**" />
     <Compile Remove="tests/**/*.cs" />
   </ItemGroup>

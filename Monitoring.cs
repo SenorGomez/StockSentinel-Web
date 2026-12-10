@@ -20,7 +20,7 @@ public sealed class MailNotifier(IConfiguration cfg)
             if(string.IsNullOrEmpty(password))throw new InvalidOperationException("Missing STOCKSENTINEL_SMTP_PASSWORD environment variable");
             await client.AuthenticateAsync(o.Username,password,ct);
         }
-        await client.SendAsync(msg,ct);await client.DisconnectAsync(true,ct);
+        await client.SendAsync(new SmtpSendRequest(msg),ct);await client.DisconnectAsync(true,ct);
     }
 }
 public sealed class MonitorEngine(Store store,IHttpClientFactory factory,MailNotifier mail,PushNotifications push,IConfiguration cfg,ILogger<MonitorEngine> logger,

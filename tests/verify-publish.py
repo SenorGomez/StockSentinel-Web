@@ -9,6 +9,7 @@ import tempfile
 
 ROOT = Path(__file__).resolve().parents[1]
 LEGAL_FILES = ("LICENSE", "THIRD-PARTY-NOTICES.txt")
+REQUIRED_INPUTS = (*LEGAL_FILES, "global.json", "Directory.Packages.props")
 
 
 def verify(stage, marker):
@@ -61,8 +62,8 @@ def main():
     with tempfile.TemporaryDirectory(prefix="stocksentinel-publish-check-") as directory:
         stage = Path(directory)
         tracked = subprocess.check_output(["git", "ls-files", "-z"], cwd=ROOT).split(b"\0")
-        # Explicit legal inputs also work before newly added files have been staged.
-        tracked += [name.encode() for name in LEGAL_FILES if name.encode() not in tracked]
+        # Include required build inputs even before newly added files are staged.
+        tracked += [name.encode() for name in REQUIRED_INPUTS if name.encode() not in tracked]
         for name in tracked:
             if not name:
                 continue

@@ -14,17 +14,29 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
 
       - name: Setup .NET
         uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
         with:
-          dotnet-version: '10.0.x'
+          global-json-file: global.json
+
+      - name: Calculate version
+        run: |
+          dotnet tool restore
+          dotnet gitversion --output file --output-file "$RUNNER_TEMP/gitversion.json"
+          jq -r '"BUILD_VERSION=\(.SemVer)", "ASSEMBLY_VERSION=\(.AssemblySemVer)", "FILE_VERSION=\(.AssemblySemFileVer)", "INFORMATIONAL_VERSION=\(.InformationalVersion)"' "$RUNNER_TEMP/gitversion.json" >> "$GITHUB_ENV"
 
       - name: Restore
         run: dotnet restore tests/StockSentinel.Tests/StockSentinel.Tests.csproj
 
       - name: Build
-        run: dotnet build tests/StockSentinel.Tests/StockSentinel.Tests.csproj --configuration Release --no-restore
+        run: |
+          dotnet build tests/StockSentinel.Tests/StockSentinel.Tests.csproj --configuration Release --no-restore \
+            -p:Version="$BUILD_VERSION" -p:AssemblyVersion="$ASSEMBLY_VERSION" \
+            -p:FileVersion="$FILE_VERSION" -p:InformationalVersion="$INFORMATIONAL_VERSION" \
+            -p:IncludeSourceRevisionInInformationalVersion=false
 
       - name: Test
         run: dotnet test tests/StockSentinel.Tests/StockSentinel.Tests.csproj --configuration Release --no-build
