@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "isRoot": true,
+  "tools": {
+    "gitversion.tool": {
+      "version": "7.0.1",
+      "commands": ["dotnet-gitversion"]
+    }
+  }
+}

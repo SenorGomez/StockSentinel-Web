@@ -19,7 +19,7 @@ public sealed class PublishExclusionTests
         try
         {
             File.Copy(Path.Combine(root.FullName, "StockSentinel.Web.csproj"), Path.Combine(temp, "StockSentinel.Web.csproj"));
-            var excluded = new[] { "tests/StockSentinel.Tests/bin/Release/net10.0/tests/old.json",
+            var excluded = new[] { "tests/StockSentinel.Tests/bin/Release/net11.0/tests/old.json",
                 "tests/StockSentinel.Tests/obj/project.assets.json", "tests/Example.cs",
                 "publish/publish/old.runtimeconfig.json", "publish/old.cs", "publish/wwwroot/index.html",
                 "data/push-vapid.json", "data/push-subscriptions.json", "data/sentinel.db", "data/sentinel.db-wal",

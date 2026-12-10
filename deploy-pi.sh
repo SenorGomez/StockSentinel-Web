@@ -23,7 +23,7 @@ if ! ssh "$PI_SSH" "! ss -ltn | grep -Eq '(^|[[:space:]])(127[.]0[.]0[.]1:|0[.]0
   exit 1
 fi
 
-echo "==> Publishing .NET 10 for 32-bit Raspberry Pi OS (linux-arm)"
+echo "==> Publishing .NET 11 for 32-bit Raspberry Pi OS (linux-arm)"
 TMPDIR_LOCAL="$(mktemp -d)"
 trap 'rm -rf "$TMPDIR_LOCAL"' EXIT
 dotnet publish StockSentinel.Web.csproj -c Release -r linux-arm --self-contained true -p:PublishSingleFile=true -o "$TMPDIR_LOCAL/publish"
