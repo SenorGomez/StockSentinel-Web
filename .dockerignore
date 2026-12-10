@@ -3,6 +3,8 @@
 **
 !Dockerfile
 !StockSentinel.Web.csproj
+!Directory.Packages.props
+!global.json
 !*.cs
 !appsettings.example.json
 !LICENSE

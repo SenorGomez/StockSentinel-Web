@@ -1,6 +1,6 @@
 # StockSentinel
 
-**Self-hosted stock monitoring dashboard built with ASP.NET Core 10, SQLite and a responsive web interface.**
+**Self-hosted stock monitoring dashboard built with ASP.NET Core 11, SQLite and a responsive web interface.**
 
 StockSentinel monitors configured product listings and JSON endpoints, records availability history, and sends notifications when a qualifying item becomes available. It is intended for personal, trusted-network deployments—not as a ready-made scraper for every retailer.
 
@@ -28,9 +28,9 @@ Eventually, StockSentinel caught a restock, the Pokémon GO Plus + was successfu
 
 ## Requirements
 
-- Docker Engine/Desktop with Compose v2+ for containers; .NET 10 SDK for local development/native publishing. OpenSSL for key generation.
+- Docker Engine/Desktop with Compose v2+ for containers; .NET 11 SDK (see `global.json`) for local development/native publishing. OpenSSL for key generation.
 - A writable directory for SQLite data.
-- For the supplied Pi deployment script: a **32-bit ARM Raspberry Pi OS** host, SSH access with `sudo`, `openssl`, `curl`, `ss` (from `iproute2`), `systemd` and Caddy configured on the Pi, including `/etc/caddy/Caddyfile` and a running `caddy` service. The publishing computer needs Bash, SSH/SCP and .NET 10.
+- For the supplied Pi deployment script: a **32-bit ARM Raspberry Pi OS** host, SSH access with `sudo`, `openssl`, `curl`, `ss` (from `iproute2`), `systemd` and Caddy configured on the Pi, including `/etc/caddy/Caddyfile` and a running `caddy` service. The publishing computer needs Bash, SSH/SCP and .NET 11.
 - A modern browser; HTTPS is required for Web Push on supported devices.
 
 ## Local development
@@ -62,7 +62,7 @@ dotnet build --configuration Release
 dotnet test tests/StockSentinel.Tests/StockSentinel.Tests.csproj --configuration Release
 ```
 
-GitHub Actions runs restore, build, .NET tests, script validation, isolated deployment/rollback tests and two `linux-arm` publishes on pushes and pull requests. Publish checks use synthetic secrets and reject runtime data, recursion and unexpected files. CI uses read-only repository permissions and needs no Pi SSH configuration, SMTP credentials or runtime database.
+GitHub Actions runs restore, build, .NET tests, script validation, isolated deployment/rollback tests and two `linux-arm` publishes on pushes and pull requests. Publish checks use synthetic secrets and reject runtime data, recursion and unexpected files. CI stamps the Release build with GitVersion values calculated from full Git history and tags. CI uses read-only repository permissions and needs no Pi SSH configuration, SMTP credentials or runtime database.
 
 Additional local checks (Python 3 and Node.js are needed for these checks, not by the deployed app):
 
@@ -70,7 +70,7 @@ Additional local checks (Python 3 and Node.js are needed for these checks, not b
 python3 tests/deployment-tests.py
 python3 tests/verify-publish.py
 gitleaks git --redact --log-opts=--all .
-dotnet list StockSentinel.Web.csproj package --vulnerable --include-transitive --no-restore
+dotnet package list --project StockSentinel.Web.csproj --vulnerable --include-transitive --no-restore
 ```
 
 Repository administrators must protect `main` and `develop`: require pull requests, successful **build-and-test** and **Secret scan** checks, and at least one approval; block force pushes/deletions and apply the rules to administrators. Ensure dependency alerts are enabled. Workflow files alone cannot enforce these GitHub settings.
@@ -211,7 +211,7 @@ Preserve volume ownership for UID/GID 1654; do not make secret files world-reada
 
 This option uses the existing `deploy-pi.sh` workflow over SSH with systemd and Caddy on the Pi. It is independent of Docker and does not use Compose volumes or `.env` container settings.
 
-The included `deploy-pi.sh` publishes a **self-contained `linux-arm` .NET 10 executable**, copies it over SSH and installs/updates the systemd service and local Caddy reverse proxy. This script is designed for the deployment layout below; adapt it before using it on a different host.
+The included `deploy-pi.sh` publishes a **self-contained `linux-arm` .NET 11 executable**, copies it over SSH and installs/updates the systemd service and local Caddy reverse proxy. This script is designed for the deployment layout below; adapt it before using it on a different host.
 
 1. Ensure `appsettings.json` exists locally and contains the intended non-secret settings. Configure your Pi with SSH, `sudo`, Caddy and `openssl`.
 2. Copy the deployment example to a private `.env` file:

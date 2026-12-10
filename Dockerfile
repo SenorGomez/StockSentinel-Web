@@ -1,8 +1,8 @@
 # syntax=docker/dockerfile:1
-FROM --platform=$BUILDPLATFORM mcr.microsoft.com/dotnet/sdk:10.0 AS build
+FROM --platform=$BUILDPLATFORM mcr.microsoft.com/dotnet/sdk:11.0.101 AS build
 ARG TARGETARCH
 WORKDIR /src
-COPY StockSentinel.Web.csproj ./
+COPY global.json Directory.Packages.props StockSentinel.Web.csproj ./
 RUN dotnet restore StockSentinel.Web.csproj -a "$TARGETARCH"
 COPY *.cs ./
 COPY wwwroot/ ./wwwroot/
@@ -11,7 +11,7 @@ COPY LICENSE THIRD-PARTY-NOTICES.txt ./
 RUN dotnet publish StockSentinel.Web.csproj -c Release -a "$TARGETARCH" --no-restore \
     --self-contained false -p:UseAppHost=false -o /out
 
-FROM mcr.microsoft.com/dotnet/aspnet:10.0 AS runtime
+FROM mcr.microsoft.com/dotnet/aspnet:11.0.1 AS runtime
 WORKDIR /app
 COPY --from=build /out/ ./
 RUN mkdir -p /app/data && chown "$APP_UID:$APP_UID" /app/data
